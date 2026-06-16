@@ -1,0 +1,17 @@
+# Keep distributed package tarballs lean (Packagist/Composer dist).
+/.github            export-ignore
+/tests              export-ignore
+/.editorconfig      export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/phpstan.neon       export-ignore
+/phpunit.xml.dist   export-ignore
+/pint.json          export-ignore
+/CHANGELOG.md       export-ignore
+/CONTRIBUTING.md    export-ignore
+
+# Normalize line endings.
+*.php               text eol=lf
+*.md                text eol=lf
+*.json              text eol=lf
+*.yml               text eol=lf

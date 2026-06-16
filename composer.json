@@ -1,0 +1,74 @@
+{
+    "name": "muyki-labs/laravel-guardrails",
+    "description": "A safety layer for LLM input and output in Laravel: a fluent, composable pipeline of guards (PII redaction, prompt-injection detection, moderation, schema validation) plus a provider-agnostic wrapper for any LLM call.",
+    "keywords": [
+        "muyki-labs",
+        "laravel",
+        "llm",
+        "ai",
+        "guardrails",
+        "pii",
+        "moderation",
+        "prompt-injection",
+        "safety",
+        "compliance"
+    ],
+    "homepage": "https://github.com/muyki-labs/laravel-guardrails",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muyki Labs",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0",
+        "nesbot/carbon": "^3.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.18",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MuykiLabs\\Guardrails\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MuykiLabs\\Guardrails\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "test-coverage": "vendor/bin/pest --coverage",
+        "analyse": "vendor/bin/phpstan analyse",
+        "format": "vendor/bin/pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MuykiLabs\\Guardrails\\GuardrailsServiceProvider"
+            ],
+            "aliases": {
+                "Guardrails": "MuykiLabs\\Guardrails\\Facades\\Guardrails"
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
